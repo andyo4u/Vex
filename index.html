@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design Division — VIQRC MS World Skills</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f4efe6;
+    --paper-2: #ebe4d6;
+    --ink: #1a1a1a;
+    --ink-soft: #4a463e;
+    --ink-faint: #8a8378;
+    --rule: #2b2620;
+    --accent: #c8331a;
+    --gold: #c9a227;
+    --silver: #9aa0a8;
+    --bronze: #a06a3c;
+    --highlight: #f8e6c1;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, system-ui, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    background-image:
+      radial-gradient(at 8% 12%, rgba(200,51,26,.04) 0px, transparent 40%),
+      radial-gradient(at 95% 80%, rgba(43,38,32,.05) 0px, transparent 50%);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 28px 20px 80px; }
+
+  /* MASTHEAD */
+  .masthead {
+    border-top: 6px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    padding: 22px 0 18px;
+    margin-bottom: 0;
+  }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .eyebrow::after { content: ''; flex: 1; height: 1px; background: var(--ink-faint); min-width: 20px; }
+  h1 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 800;
+    font-size: clamp(34px, 6vw, 58px);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin: 0 0 10px;
+    color: var(--ink);
+  }
+  h1 .ital { font-style: italic; font-weight: 400; color: var(--accent); }
+  .deck {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    color: var(--ink-soft);
+    font-style: italic;
+    max-width: 720px;
+    line-height: 1.5;
+  }
+
+  /* STAT STRIP */
+  .stat-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-bottom: 1px solid var(--ink);
+    margin-bottom: 24px;
+  }
+  .stat {
+    padding: 16px 14px;
+    border-right: 1px solid var(--ink-faint);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 4px;
+  }
+  .stat-value {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(20px, 3vw, 30px);
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .stat-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+  }
+  @media (max-width: 640px) {
+    .stat-strip { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(2) { border-right: none; }
+    .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1px solid var(--ink-faint); }
+  }
+
+  /* CONTROLS */
+  .controls {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .search {
+    flex: 1;
+    min-width: 220px;
+    position: relative;
+  }
+  .search input {
+    width: 100%;
+    padding: 11px 14px 11px 38px;
+    border: 1.5px solid var(--ink);
+    background: var(--paper);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--ink);
+    outline: none;
+    border-radius: 0;
+    transition: background .15s;
+  }
+  .search input:focus { background: #fff; }
+  .search::before {
+    content: '⌕';
+    position: absolute;
+    left: 14px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    color: var(--ink-soft);
+  }
+  .filter-btns { display: flex; gap: 0; }
+  .fb {
+    padding: 10px 14px;
+    border: 1.5px solid var(--ink);
+    background: var(--paper);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    color: var(--ink);
+    border-right: none;
+    transition: all .15s;
+  }
+  .fb:last-child { border-right: 1.5px solid var(--ink); }
+  .fb:hover { background: var(--paper-2); }
+  .fb.active { background: var(--ink); color: var(--paper); }
+  .count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-soft);
+    letter-spacing: 0.05em;
+  }
+
+  /* TABLE */
+  .table-wrap {
+    border: 1.5px solid var(--ink);
+    background: #fdfaf3;
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  thead {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  th {
+    text-align: left;
+    padding: 12px 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+    position: sticky;
+    top: 0;
+    background: var(--ink);
+  }
+  th:hover { color: #fff; background: #000; }
+  th.sorted::after {
+    content: ' ▾';
+    color: var(--accent);
+    font-size: 10px;
+  }
+  th.sorted.asc::after { content: ' ▴'; }
+  th.num { text-align: right; }
+  td {
+    padding: 11px 14px;
+    border-bottom: 1px solid #e6dfd0;
+    vertical-align: middle;
+  }
+  tbody tr { transition: background .12s; }
+  tbody tr:hover { background: var(--highlight); }
+  tbody tr.unscored { color: var(--ink-faint); background: rgba(0,0,0,0.015); }
+  tbody tr.unscored:hover { background: var(--paper-2); }
+
+  .rank {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 18px;
+    width: 38px;
+    display: inline-block;
+    text-align: center;
+  }
+  .rank.gold { color: var(--gold); }
+  .rank.silver { color: var(--silver); }
+  .rank.bronze { color: var(--bronze); }
+  .rank.dash { color: var(--ink-faint); font-weight: 400; }
+
+  .team-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 13px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 3px 8px;
+    letter-spacing: 0.02em;
+    display: inline-block;
+  }
+  tbody tr.unscored .team-num { background: var(--ink-faint); }
+
+  .team-name {
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 14px;
+  }
+  .loc {
+    font-size: 11px;
+    color: var(--ink-faint);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.02em;
+    margin-top: 2px;
+  }
+  .loc-cell {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.01em;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  tbody tr.unscored .loc-cell { color: var(--ink-faint); }
+
+  td.num {
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+  }
+  td.total {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--ink);
+  }
+  td.world {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    color: var(--ink-soft);
+    text-align: right;
+  }
+  td.world .hash { color: var(--ink-faint); }
+
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border: 1px solid var(--ink-faint);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  /* MOBILE */
+  @media (max-width: 720px) {
+    .wrap { padding: 18px 12px 60px; }
+    th, td { padding: 9px 8px; font-size: 12px; }
+    th { font-size: 9px; }
+    .team-name { font-size: 13px; }
+    .loc-cell { font-size: 11px; white-space: normal; }
+    td.num { font-size: 12px; }
+    .rank { font-size: 15px; width: 28px; }
+    .team-num { font-size: 11px; padding: 2px 6px; }
+  }
+
+  /* FOOTER */
+  .foot {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--ink-faint);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-faint);
+    line-height: 1.6;
+    letter-spacing: 0.02em;
+  }
+  .foot strong { color: var(--ink-soft); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="eyebrow">VIQRC · Middle School · World Championship 2026</div>
+    <h1>Design Division <span class="ital">— skills standings</span></h1>
+    <div class="deck">All 84 teams in the Design Division at the 2026 VEX Robotics World Championship, cross-referenced with current world skills standings. St. Louis, April 28–30.</div>
+  </header>
+
+  <section class="stat-strip">
+    <div class="stat">
+      <div class="stat-label">Teams</div>
+      <div class="stat-value" id="s-teams">84</div>
+      <div class="stat-sub">in division</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Top World Rank</div>
+      <div class="stat-value" id="s-top">#1</div>
+      <div class="stat-sub" id="s-top-team">81777Z · Hot Slice</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Highest Score</div>
+      <div class="stat-value" id="s-high">550</div>
+      <div class="stat-sub">auto + driver</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Median Score</div>
+      <div class="stat-value" id="s-med">210</div>
+      <div class="stat-sub" id="s-med-sub">across 78 scored</div>
+    </div>
+  </section>
+
+  <div class="controls">
+    <div class="search">
+      <input id="q" type="text" placeholder="Search team #, name, school, location..." autocomplete="off" />
+    </div>
+    <div class="filter-btns">
+      <button class="fb active" data-f="all">All</button>
+      <button class="fb" data-f="scored">Scored</button>
+      <button class="fb" data-f="top10">Top 10</button>
+    </div>
+    <div class="count" id="count"></div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th data-sort="div_rank" class="sorted asc">Div #</th>
+          <th data-sort="team">Team</th>
+          <th data-sort="name">Name</th>
+          <th data-sort="location">Location</th>
+          <th data-sort="auto" class="num">Auto</th>
+          <th data-sort="driver" class="num">Driver</th>
+          <th data-sort="total" class="num">Total</th>
+          <th data-sort="world_rank" class="num">World Rank</th>
+        </tr>
+      </thead>
+      <tbody id="tb"></tbody>
+    </table>
+  </div>
+
+  <div class="foot">
+    <div><strong>Sources:</strong> Design Division team list (REC Foundation, RE-VIQRC-26-4028) · World skills standings via robotevents.com</div>
+    <div style="margin-top:6px"><strong>Notes:</strong> "Total" = highest autonomous coding skills score + highest driver skills score. World Rank reflects global VIQRC standings across all 6,517 teams. Teams without a posted skills score appear at the bottom (sorted by team number).</div>
+  </div>
+
+</div>
+
+<script>
+const TEAMS = [{"team": "81777Z", "name": "Hot Slice", "location": "Cupertino, CA, USA", "auto": 246, "driver": 304, "total": 550, "world_rank": 1, "has_score": true, "div_rank": 1}, {"team": "839D", "name": "// Caution Tape Dill Pickled Ducks //", "location": "Markham, ON, Canada", "auto": 175, "driver": 265, "total": 440, "world_rank": 27, "has_score": true, "div_rank": 2}, {"team": "93601E", "name": "CHEESY APPLES", "location": "North Sydney, Australia", "auto": 201, "driver": 218, "total": 419, "world_rank": 44, "has_score": true, "div_rank": 3}, {"team": "24250P", "name": "VEX Vikings Team Papa", "location": "Brentwood, TN, USA", "auto": 201, "driver": 218, "total": 419, "world_rank": 45, "has_score": true, "div_rank": 4}, {"team": "3211G", "name": "The Scorpions", "location": "Diamond Bar, CA, USA", "auto": 144, "driver": 248, "total": 392, "world_rank": 67, "has_score": true, "div_rank": 5}, {"team": "21136A", "name": "Capybara", "location": "Dallas, TX, USA", "auto": 112, "driver": 250, "total": 362, "world_rank": 96, "has_score": true, "div_rank": 6}, {"team": "58852B", "name": "Shadowbots", "location": "Knoxville, TN, USA", "auto": 175, "driver": 181, "total": 356, "world_rank": 102, "has_score": true, "div_rank": 7}, {"team": "47A", "name": "Fuzzy Logic", "location": "Redmond, WA, USA", "auto": 135, "driver": 219, "total": 354, "world_rank": 104, "has_score": true, "div_rank": 8}, {"team": "2205B", "name": "The Four Musketeers", "location": "Redmond, WA, USA", "auto": 112, "driver": 229, "total": 341, "world_rank": 119, "has_score": true, "div_rank": 9}, {"team": "29627Y", "name": "Maverick", "location": "Bixby, OK, USA", "auto": 110, "driver": 229, "total": 339, "world_rank": 125, "has_score": true, "div_rank": 10}, {"team": "45544A", "name": "Gao Xinxia", "location": "Xi'an, China", "auto": 88, "driver": 248, "total": 336, "world_rank": 130, "has_score": true, "div_rank": 11}, {"team": "13863J", "name": "Resilience", "location": "Hanoi, Vietnam", "auto": 73, "driver": 260, "total": 333, "world_rank": 136, "has_score": true, "div_rank": 12}, {"team": "952S", "name": "Ridgely Robotics", "location": "Lutherville, MD, USA", "auto": 110, "driver": 218, "total": 328, "world_rank": 146, "has_score": true, "div_rank": 13}, {"team": "90418B", "name": "Tiki Techs", "location": "West Point, UT, USA", "auto": 110, "driver": 214, "total": 324, "world_rank": 152, "has_score": true, "div_rank": 14}, {"team": "46032C", "name": "Medium Macs", "location": "Carmel, IN, USA", "auto": 131, "driver": 189, "total": 320, "world_rank": 158, "has_score": true, "div_rank": 15}, {"team": "20259E", "name": "SuperNova", "location": "Ha Noi, Vietnam", "auto": 121, "driver": 190, "total": 311, "world_rank": 185, "has_score": true, "div_rank": 16}, {"team": "3373A", "name": "Olliebots", "location": "Northford, CT, USA", "auto": 73, "driver": 231, "total": 304, "world_rank": 202, "has_score": true, "div_rank": 17}, {"team": "5280B", "name": "Screaming Potatoes", "location": "Erie, CO, USA", "auto": 84, "driver": 217, "total": 301, "world_rank": 211, "has_score": true, "div_rank": 18}, {"team": "9964E", "name": "Greenwood Robodogs", "location": "Greenwood, AR, USA", "auto": 110, "driver": 190, "total": 300, "world_rank": 213, "has_score": true, "div_rank": 19}, {"team": "10700Z", "name": "Fluffy Bunny", "location": "Los Angeles, CA, USA", "auto": 84, "driver": 209, "total": 293, "world_rank": 233, "has_score": true, "div_rank": 20}, {"team": "2623S", "name": "Super Saiyan", "location": "Waipahu, HI, USA", "auto": 67, "driver": 225, "total": 292, "world_rank": 237, "has_score": true, "div_rank": 21}, {"team": "422A", "name": "Kengineers", "location": "West Point, UT, USA", "auto": 27, "driver": 264, "total": 291, "world_rank": 238, "has_score": true, "div_rank": 22}, {"team": "31614C", "name": "Robo Rizzlers", "location": "Rockwall, TX, USA", "auto": 98, "driver": 185, "total": 283, "world_rank": 266, "has_score": true, "div_rank": 23}, {"team": "1065B", "name": "Sparkbotics: Team Tinted", "location": "Houston, TX, USA", "auto": 84, "driver": 197, "total": 281, "world_rank": 269, "has_score": true, "div_rank": 24}, {"team": "37837B", "name": "The Bad Batch", "location": "Estes Park, CO, USA", "auto": 91, "driver": 184, "total": 275, "world_rank": 285, "has_score": true, "div_rank": 25}, {"team": "8432B", "name": "V Cube", "location": "Chandler, AZ, USA", "auto": 84, "driver": 187, "total": 271, "world_rank": 296, "has_score": true, "div_rank": 26}, {"team": "80821C", "name": "Low Expectations", "location": "Attalla, AL, USA", "auto": 84, "driver": 186, "total": 270, "world_rank": 298, "has_score": true, "div_rank": 27}, {"team": "12357X", "name": "Beyond Infinity", "location": "Jericho, NY, USA", "auto": 14, "driver": 237, "total": 251, "world_rank": 337, "has_score": true, "div_rank": 28}, {"team": "61317X", "name": "JPII S.H.I.E.L.D. Robotics", "location": "Ridgeland, SC, USA", "auto": 96, "driver": 150, "total": 246, "world_rank": 354, "has_score": true, "div_rank": 29}, {"team": "6210X", "name": "HCS: Xtreme Team", "location": "Indianapolis, IN, USA", "auto": 80, "driver": 164, "total": 244, "world_rank": 362, "has_score": true, "div_rank": 30}, {"team": "67294B", "name": "First Class", "location": "Grand Forks, ND, USA", "auto": 72, "driver": 166, "total": 238, "world_rank": 383, "has_score": true, "div_rank": 31}, {"team": "4250S", "name": "Flickers X", "location": "Wellington, New Zealand", "auto": 14, "driver": 224, "total": 238, "world_rank": 385, "has_score": true, "div_rank": 32}, {"team": "26277E", "name": "United Robotics", "location": "Hood River, OR, USA", "auto": 73, "driver": 164, "total": 237, "world_rank": 387, "has_score": true, "div_rank": 33}, {"team": "47747V", "name": "WASS - ITEAM", "location": "Hồ Chí Minh, Vietnam", "auto": 2, "driver": 229, "total": 231, "world_rank": 406, "has_score": true, "div_rank": 34}, {"team": "3722Y", "name": "Demolition", "location": "Gainesville, FL, USA", "auto": 69, "driver": 160, "total": 229, "world_rank": 409, "has_score": true, "div_rank": 35}, {"team": "39920B", "name": "Citizens of WRO", "location": "Naperville, IL, USA", "auto": 14, "driver": 211, "total": 225, "world_rank": 423, "has_score": true, "div_rank": 36}, {"team": "44844E", "name": "Viscosity", "location": "Neenah, WI, USA", "auto": 58, "driver": 166, "total": 224, "world_rank": 426, "has_score": true, "div_rank": 37}, {"team": "74756B", "name": "Mythri-Valkyrie ", "location": "Henderson, NV, USA", "auto": 2, "driver": 219, "total": 221, "world_rank": 442, "has_score": true, "div_rank": 38}, {"team": "11471B", "name": "Blitz Botz", "location": "Niagara Falls, NY, USA", "auto": 104, "driver": 106, "total": 210, "world_rank": 494, "has_score": true, "div_rank": 39}, {"team": "2999H", "name": "Double Brother", "location": "Bangkok, Thailand", "auto": 2, "driver": 208, "total": 210, "world_rank": 498, "has_score": true, "div_rank": 40}, {"team": "8866X", "name": "8866X", "location": "Shanghai, China", "auto": 0, "driver": 210, "total": 210, "world_rank": 499, "has_score": true, "div_rank": 41}, {"team": "92640A", "name": "HUNTERS ROBOTICS JUNIOR", "location": "İstanbul, Türkiye", "auto": 4, "driver": 201, "total": 205, "world_rank": 531, "has_score": true, "div_rank": 42}, {"team": "2420A", "name": "The Roaring Lions", "location": "Las Vegas, NV, USA", "auto": 14, "driver": 190, "total": 204, "world_rank": 534, "has_score": true, "div_rank": 43}, {"team": "126Z", "name": "GSI Robotics", "location": "San Juan De Los Lagos, Mexico", "auto": 28, "driver": 169, "total": 197, "world_rank": 585, "has_score": true, "div_rank": 44}, {"team": "791A", "name": "Blue Bamboo", "location": "Tokyo, Japan", "auto": 2, "driver": 190, "total": 192, "world_rank": 611, "has_score": true, "div_rank": 45}, {"team": "7222C", "name": "The Pibblers", "location": "Lakewood Ranch, FL, USA", "auto": 18, "driver": 153, "total": 171, "world_rank": 724, "has_score": true, "div_rank": 46}, {"team": "78380H", "name": "XNOR", "location": "Thief River Falls, MN, USA", "auto": 56, "driver": 109, "total": 165, "world_rank": 761, "has_score": true, "div_rank": 47}, {"team": "11108A", "name": "Route 66", "location": "Lake Balboa, CA, USA", "auto": 34, "driver": 131, "total": 165, "world_rank": 766, "has_score": true, "div_rank": 48}, {"team": "1216A", "name": "Elemental Dragons", "location": "Irving, TX, USA", "auto": 86, "driver": 70, "total": 156, "world_rank": 800, "has_score": true, "div_rank": 49}, {"team": "36238A", "name": "Sakura diamond", "location": "Dallas, TX, USA", "auto": 27, "driver": 122, "total": 149, "world_rank": 852, "has_score": true, "div_rank": 50}, {"team": "72065B", "name": "Baldhero.hlp", "location": "East End, AR, USA", "auto": 7, "driver": 138, "total": 145, "world_rank": 892, "has_score": true, "div_rank": 51}, {"team": "52152A", "name": "Anomaly", "location": "Monroe Township, NJ, USA", "auto": 49, "driver": 91, "total": 140, "world_rank": 924, "has_score": true, "div_rank": 52}, {"team": "6046A", "name": "Q-Byte - LOPEZ MIDDLE SCHOOL", "location": "San Antonio, TX, USA", "auto": 6, "driver": 134, "total": 140, "world_rank": 931, "has_score": true, "div_rank": 53}, {"team": "2820D", "name": "Robodawgz", "location": "Durham, NH, USA", "auto": 7, "driver": 126, "total": 133, "world_rank": 1017, "has_score": true, "div_rank": 54}, {"team": "1916A", "name": "The Clankas", "location": "Hutto, TX, USA", "auto": 0, "driver": 131, "total": 131, "world_rank": 1049, "has_score": true, "div_rank": 55}, {"team": "33363C", "name": "Block Bots", "location": "London, UK", "auto": 0, "driver": 128, "total": 128, "world_rank": 1098, "has_score": true, "div_rank": 56}, {"team": "28595A", "name": "Falling Chairs", "location": "Sioux Falls, SD, USA", "auto": 30, "driver": 94, "total": 124, "world_rank": 1146, "has_score": true, "div_rank": 57}, {"team": "77773P", "name": "Code Crushers", "location": "Madison, MS, USA", "auto": 16, "driver": 108, "total": 124, "world_rank": 1149, "has_score": true, "div_rank": 58}, {"team": "58130G", "name": "Gear Grinders", "location": "Council Bluffs, IA, USA", "auto": 28, "driver": 91, "total": 119, "world_rank": 1214, "has_score": true, "div_rank": 59}, {"team": "79755C", "name": "MiniTitans", "location": "Litoměřice, Czech Republic", "auto": 24, "driver": 91, "total": 115, "world_rank": 1290, "has_score": true, "div_rank": 60}, {"team": "16346A", "name": "American 50/50", "location": "Seneca, PA, USA", "auto": 14, "driver": 98, "total": 112, "world_rank": 1335, "has_score": true, "div_rank": 61}, {"team": "49131F", "name": "The Mustash-E Bros", "location": "Tionesta, PA, USA", "auto": 14, "driver": 93, "total": 107, "world_rank": 1475, "has_score": true, "div_rank": 62}, {"team": "3686D", "name": "SHAADow Nova", "location": "Brentwood, TN, USA", "auto": 0, "driver": 107, "total": 107, "world_rank": 1484, "has_score": true, "div_rank": 63}, {"team": "84063C", "name": "Pulhof Robotics C", "location": "Berchem, Belgium", "auto": 7, "driver": 93, "total": 100, "world_rank": 1623, "has_score": true, "div_rank": 64}, {"team": "243E", "name": "TechnoMinds", "location": "Kansas City, MO, USA", "auto": 18, "driver": 73, "total": 91, "world_rank": 1821, "has_score": true, "div_rank": 65}, {"team": "6512B", "name": "Blue Lightning", "location": "El Paso, TX, USA", "auto": 11, "driver": 75, "total": 86, "world_rank": 1980, "has_score": true, "div_rank": 66}, {"team": "14581A", "name": "DNQ", "location": "Charlotte, MI, USA", "auto": 2, "driver": 80, "total": 82, "world_rank": 2094, "has_score": true, "div_rank": 67}, {"team": "9619A", "name": "CherryBlossoms", "location": "Tokyo, Japan", "auto": 14, "driver": 67, "total": 81, "world_rank": 2116, "has_score": true, "div_rank": 68}, {"team": "4751G", "name": "The G.O.A.T.s", "location": "Chandler, AZ, USA", "auto": 9, "driver": 71, "total": 80, "world_rank": 2129, "has_score": true, "div_rank": 69}, {"team": "99144A", "name": "The Minions", "location": "Strasburg, ND, USA", "auto": 34, "driver": 38, "total": 72, "world_rank": 2351, "has_score": true, "div_rank": 70}, {"team": "567A", "name": "Night Howlers", "location": "Saint Louis, MO, USA", "auto": 2, "driver": 67, "total": 69, "world_rank": 2441, "has_score": true, "div_rank": 71}, {"team": "55508C", "name": "Calico Cats", "location": "Wallingford, CT, USA", "auto": 18, "driver": 46, "total": 64, "world_rank": 2575, "has_score": true, "div_rank": 72}, {"team": "1502B", "name": "Banana Bob", "location": "St. Cloud, MN, USA", "auto": 0, "driver": 58, "total": 58, "world_rank": 2835, "has_score": true, "div_rank": 73}, {"team": "64932A", "name": "*Insert Team Name*", "location": "Norwich, UK", "auto": 0, "driver": 47, "total": 47, "world_rank": 3362, "has_score": true, "div_rank": 74}, {"team": "50491C", "name": "The Nerd Cluster All Stars", "location": "St. Louis, MO, USA", "auto": 0, "driver": 46, "total": 46, "world_rank": 3438, "has_score": true, "div_rank": 75}, {"team": "22222B", "name": "Avocado Poweraid", "location": "Seoul, South Korea", "auto": 0, "driver": 36, "total": 36, "world_rank": 4143, "has_score": true, "div_rank": 76}, {"team": "9209R", "name": "Team Thorn", "location": "St. Thomas, USVI", "auto": 0, "driver": 21, "total": 21, "world_rank": 5346, "has_score": true, "div_rank": 77}, {"team": "8035A", "name": "FIRE Mid", "location": "Lanham, MD, USA", "auto": 0, "driver": 21, "total": 21, "world_rank": 5368, "has_score": true, "div_rank": 78}, {"team": "17489A", "name": "Tech Titans", "location": "Santa Cruz, Bolivia", "auto": 0, "driver": 0, "total": 0, "world_rank": null, "has_score": false, "div_rank": null}, {"team": "18677A", "name": "Fulgor Junior 2", "location": "Fès, Morocco", "auto": 0, "driver": 0, "total": 0, "world_rank": null, "has_score": false, "div_rank": null}, {"team": "41927W", "name": "POWIIS Phoenix", "location": "Pulau Pinang, Malaysia", "auto": 0, "driver": 0, "total": 0, "world_rank": null, "has_score": false, "div_rank": null}, {"team": "55902B", "name": "BeloBots", "location": "Sao Paulo, Brazil", "auto": 0, "driver": 0, "total": 0, "world_rank": null, "has_score": false, "div_rank": null}, {"team": "75172X", "name": "Catatumbo Sparks", "location": "Maracaibo, Venezuela", "auto": 0, "driver": 0, "total": 0, "world_rank": null, "has_score": false, "div_rank": null}, {"team": "87853A", "name": "THESSALONIKI PANTHERS", "location": "Thessaloniki, Greece", "auto": 0, "driver": 0, "total": 0, "world_rank": null, "has_score": false, "div_rank": null}];
+
+
+const tbody = document.getElementById('tb');
+const q = document.getElementById('q');
+const countEl = document.getElementById('count');
+const filterBtns = document.querySelectorAll('.fb');
+let activeFilter = 'all';
+let sortKey = 'div_rank';
+let sortAsc = true;
+
+function rankBadge(r) {
+  if (r === null || r === undefined) return '<span class="rank dash">—</span>';
+  let cls = '';
+  if (r === 1) cls = 'gold';
+  else if (r === 2) cls = 'silver';
+  else if (r === 3) cls = 'bronze';
+  return `<span class="rank ${cls}">${r}</span>`;
+}
+
+function render(rows) {
+  tbody.innerHTML = rows.map(t => {
+    const cls = t.has_score ? '' : 'unscored';
+    const total = t.has_score ? t.total : '—';
+    const auto = t.has_score ? t.auto : '—';
+    const driver = t.has_score ? t.driver : '—';
+    const world = t.has_score ? `<span class="hash">#</span>${t.world_rank.toLocaleString()}` : '<span class="pill">no score</span>';
+    return `
+      <tr class="${cls}">
+        <td>${rankBadge(t.div_rank)}</td>
+        <td><span class="team-num">${t.team}</span></td>
+        <td><div class="team-name">${escapeHtml(t.name)}</div></td>
+        <td><div class="loc-cell">${escapeHtml(t.location)}</div></td>
+        <td class="num">${auto}</td>
+        <td class="num">${driver}</td>
+        <td class="num total">${total}</td>
+        <td class="world">${world}</td>
+      </tr>`;
+  }).join('');
+  countEl.textContent = `${rows.length} of ${TEAMS.length} teams`;
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+}
+
+function applyFilters() {
+  const term = q.value.trim().toLowerCase();
+  let rows = TEAMS.filter(t => {
+    if (activeFilter === 'scored' && !t.has_score) return false;
+    if (activeFilter === 'top10' && (!t.div_rank || t.div_rank > 10)) return false;
+    if (term) {
+      const hay = `${t.team} ${t.name} ${t.location}`.toLowerCase();
+      if (!hay.includes(term)) return false;
+    }
+    return true;
+  });
+
+  rows.sort((a, b) => {
+    let av = a[sortKey], bv = b[sortKey];
+    // Push nulls to the end regardless of direction
+    if (av === null && bv === null) return 0;
+    if (av === null) return 1;
+    if (bv === null) return -1;
+    if (typeof av === 'string') {
+      return sortAsc ? av.localeCompare(bv) : bv.localeCompare(av);
+    }
+    return sortAsc ? av - bv : bv - av;
+  });
+  render(rows);
+}
+
+document.querySelectorAll('th[data-sort]').forEach(th => {
+  th.addEventListener('click', () => {
+    const key = th.dataset.sort;
+    if (sortKey === key) {
+      sortAsc = !sortAsc;
+    } else {
+      sortKey = key;
+      // Default direction: numeric desc for scores, asc otherwise
+      sortAsc = ['div_rank','world_rank','team','name'].includes(key);
+    }
+    document.querySelectorAll('th').forEach(t => t.classList.remove('sorted','asc'));
+    th.classList.add('sorted');
+    if (sortAsc) th.classList.add('asc');
+    applyFilters();
+  });
+});
+
+filterBtns.forEach(b => b.addEventListener('click', () => {
+  filterBtns.forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  activeFilter = b.dataset.f;
+  applyFilters();
+}));
+
+q.addEventListener('input', applyFilters);
+
+applyFilters();
+</script>
+</body>
+</html>
